@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ex3-deploy
+  namespace: ex3
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ex3-app
+
+  template:
+    metadata:
+      labels:
+        app: ex3-app
+
+    spec:
+      containers:
+        - name: ex3-container
+          image: k8s-ex-app:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              # targetPort: 8080 # the Service should own this port mapping, not the Deployment, as this field maps a Service port to an application port.
+              protocol: TCP # unnecessary, as TCP is the default protocol for a Service port, but it is good practice(?) to be explicit about it.
+              name: http # allows the Service to reference this port by name instead of by number
