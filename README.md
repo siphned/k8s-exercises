@@ -56,7 +56,7 @@ questions.
 | Exercise 0 — repository setup | — | — |
 | Exercise 1 — Pods and kubectl basics | — | — |
 | Exercise 2 — Deployments and rolling updates | — | — |
-| Exercise 3 — Configuration and Secrets | — | — |
+| Exercise 3 — Configuration and Secrets | [PR #4](https://github.com/siphned/k8s-exercises/pull/4) | pending review |
 | Exercise 4 — Stateful workloads | — | — |
 | Exercise 5 — Day-2 operations and Helm | — | — |
 
