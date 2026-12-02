@@ -15,16 +15,12 @@ docker build -t k8s-ex-app:dev ex3-config/app
 kind load docker-image k8s-ex-app:dev --name k8s-exercises
 cp ex3-config/secret.example.yaml /tmp/ex3-secret.yaml
 # Edit /tmp/ex3-secret.yaml and replace the placeholder token.
-kubectl apply -f ex3-config/namespace.yaml
-kubectl apply -f ex3-config/configmap.yaml
-kubectl apply -f /tmp/ex3-secret.yaml
-kubectl apply -f ex3-config/deployment.yaml
-kubectl apply -f ex3-config/service.yaml
-kubectl rollout status deployment/ex3-deploy -n ex3
+SECRET_FILE=/tmp/ex3-secret.yaml ex3-config/apply_all.sh
 ```
 
-The repository also contains `apply_all.sh` for the non-Secret resources, but
-the Secret must be created separately so a real token never enters Git.
+The script applies the Secret before the Deployment, but refuses to continue
+when it is missing. This prevents a fresh Deployment from getting stuck on a
+required Secret. `SECRET_FILE` can point to any local Secret manifest.
 
 ## Observe the app
 
