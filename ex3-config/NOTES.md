@@ -29,5 +29,11 @@
 
 ## Live observations
 
-- Pending: record `kubectl get pods`, `/`, `/healthz`, probe Events, ConfigMap
-  refresh timing, and the OOMKilled result after the cluster is reachable.
+- Live run: the rollout produced two `1/1` Pods. `/` returned `greeting: hello`
+  and the mounted ConfigMap text; `/healthz` returned `status: healthy`.
+- Live probe run: signaling one Pod made it `0/1` and its endpoint not ready;
+  Events showed both readiness failures and a liveness-triggered restart.
+- Live ConfigMap run: after reapplying the ConfigMap, the environment greeting
+  stayed `hello`. The file was still old after roughly 40 seconds in this
+  cluster, so the checksum rollout was used to make the new file deterministic.
+- Pending: record the `/leak` memory-limit result and the quota/Job behavior.

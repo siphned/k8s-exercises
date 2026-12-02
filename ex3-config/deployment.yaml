@@ -16,7 +16,7 @@ spec:
       labels:
         app: ex3-app
       annotations:
-        checksum/config: "90b0ead94a46061b5dfef46a3095cc4be70461e1fc5c7fe178058621fe5c1831"
+        checksum/config: "bac4196fbce1e14c3e5b066555b1d4b296d923b105524c655549d84c964128de"
 
     spec:
       containers:
