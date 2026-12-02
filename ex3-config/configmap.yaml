@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: app-config
+  namespace: ex3
+
+data:
+  GREETING: hello
+  config.yaml: |
+    environment: development
+    feature_enabled: true
+    message: configuration refreshed from Kubernetes

@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: ex3-check-app
+  namespace: ex3
+
+spec:
+  schedule: "* * * * *"
+  suspend: true
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: curl
+              image: curlimages/curl
+              command: ["curl", "--fail", "--silent", "http://ex3-service/"]

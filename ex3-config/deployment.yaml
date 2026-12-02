@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: ex3-deploy
+  namespace: ex3
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ex3-app
+
+  template:
+    metadata:
+      labels:
+        app: ex3-app
+      annotations:
+        checksum/config: "bac4196fbce1e14c3e5b066555b1d4b296d923b105524c655549d84c964128de"
+
+    spec:
+      containers:
+        - name: ex3-container
+          image: k8s-ex-app:dev
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              protocol: TCP # unnecessary, as TCP is the default protocol for a Service port, but it is good practice(?) to be explicit about it.
+              name: http # allows the Service to reference this port by name instead of by number
+          env:
+            - name: GREETING
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: GREETING
+            - name: API_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: app-secret
+                  key: API_TOKEN
+            - name: STARTUP_DELAY
+              value: "10"
+          volumeMounts:
+            - name: config
+              mountPath: /etc/app
+              readOnly: true
+          startupProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+      volumes:
+        - name: config
+          configMap:
+            name: app-config
+            items:
+              - key: config.yaml
+                path: config.yaml
