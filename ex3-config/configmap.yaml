@@ -10,4 +10,4 @@ data:
   config.yaml: |
     environment: development
     feature_enabled: true
-    message: configuration from Kubernetes
+    message: configuration refreshed from Kubernetes
