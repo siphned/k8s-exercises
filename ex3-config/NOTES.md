@@ -36,4 +36,9 @@
 - Live ConfigMap run: after reapplying the ConfigMap, the environment greeting
   stayed `hello`. The file was still old after roughly 40 seconds in this
   cluster, so the checksum rollout was used to make the new file deterministic.
-- Pending: record the `/leak` memory-limit result and the quota/Job behavior.
+- Live Job run: `ex3-check-app` completed `5/5` requests with two Pods in
+  parallel.
+- Live quota run: with `pods: "3"`, scaling the Deployment to five produced
+  three current Pods and ReplicaSet `FailedCreate` Events stating that the
+  quota was exceeded. The Deployment was restored to two replicas afterward.
+- Pending: record the `/leak` memory-limit result.
