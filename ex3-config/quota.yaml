@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ResourceQuota
+
+metadata:
+  name: ex3-pod-limit
+  namespace: ex3
+
+spec:
+  hard:
+    pods: "3"

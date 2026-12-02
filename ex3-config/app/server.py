@@ -1,4 +1,6 @@
 import os
+import signal
+import time
 from pathlib import Path
 
 from fastapi import FastAPI, Query
@@ -6,6 +8,16 @@ from fastapi import FastAPI, Query
 CONFIG_PATH: Path = Path(os.getenv("CONFIG_PATH", "/etc/app/config.yaml"))
 
 allocated_memory: list[bytearray] = []
+healthy = True
+
+
+def fail_health(_signal: int, _frame: object) -> None:
+    global healthy
+    healthy = False
+
+
+signal.signal(signal.SIGUSR1, fail_health)
+time.sleep(int(os.getenv("STARTUP_DELAY", "0")))
 
 app: FastAPI = FastAPI()
 
@@ -24,6 +36,13 @@ def root() -> dict[str, str]:
 
 @app.get("/healthz")
 def health() -> dict[str, str]:
+    if not healthy:
+        # FastAPI turns this into a 500 response, allowing the probes to
+        # demonstrate endpoint removal and container restart behavior.
+        from fastapi import HTTPException
+
+        raise HTTPException(status_code=500, detail="unhealthy")
+
     return {
         "status": "healthy"
     }
