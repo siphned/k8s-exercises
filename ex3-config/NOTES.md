@@ -41,4 +41,6 @@
 - Live quota run: with `pods: "3"`, scaling the Deployment to five produced
   three current Pods and ReplicaSet `FailedCreate` Events stating that the
   quota was exceeded. The Deployment was restored to two replicas afterward.
-- Pending: record the `/leak` memory-limit result.
+- Live memory run: the first `/leak?mb=64` request succeeded; the next request
+  lost its connection and the Pod showed `RESTARTS=1` with `Last State:
+  OOMKilled`, confirming the 128Mi limit was enforced.
